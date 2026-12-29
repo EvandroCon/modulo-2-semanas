@@ -290,3 +290,26 @@ PATCH {{baseUrl}}/tarefas/{{movida}} HTTP/1.1
 Content-Type: application/json
 
 { "categoriaId": {{trabalho}} }
+
+
+
+### Ticket 3: id de uma tarefa existente
+@alvo = 4
+
+### concluida com texto -> 400
+PATCH {{baseUrl}}/tarefas/{{alvo}} HTTP/1.1
+Content-Type: application/json
+
+{ "concluida": "sim" }
+
+### titulo com número -> 400
+PATCH {{baseUrl}}/tarefas/{{alvo}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": 123 }
+
+### categoriaId com texto -> 400
+PATCH {{baseUrl}}/tarefas/{{alvo}} HTTP/1.1
+Content-Type: application/json
+
+{ "categoriaId": "abc" }
