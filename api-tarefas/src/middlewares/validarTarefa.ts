@@ -1,10 +1,12 @@
 import type { Request, Response, NextFunction } from 'express'
+import { AppError } from './erros.js'
+import { garantirTituloValido } from './validarTitulo.js'
 
-export function validarTarefa(req: Request, res: Response, next: NextFunction){
+export function validarTarefa(req: Request, _res: Response, next: NextFunction){
     const titulo: unknown = req.body?.titulo
-    const valido = typeof titulo === 'string' && titulo.trim() !== ''
-    if(!valido){
-        return res.status(400).json({ erro: 'título é obrigatório' })
+    if (typeof titulo !== 'string'){
+        throw new AppError('título é obrigatório', 400)
     }
+    garantirTituloValido(titulo)
     next()
 }
