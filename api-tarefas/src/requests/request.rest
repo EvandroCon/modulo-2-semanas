@@ -421,3 +421,76 @@ PATCH {{baseUrl}}/tarefas/{{t4.response.body.$.id}} HTTP/1.1
 Content-Type: application/json
 
 { "titulo": "   Estudar Express {{$timestamp}}   " }
+
+
+### Ticket 5: não existe rota para substituir uma tarefa (PUT)
+
+@trabalho = 2
+
+### Ticket 5: criar tarefa para os testes -> 201
+# @name t5
+POST {{baseUrl}}/tarefas HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Estudar TypeORM {{$timestamp}}" }
+
+### 1. Substituir a tarefa -> 200
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Estudar Express {{$timestamp}}", "concluida": false, "categoriaId": {{trabalho}} }
+
+### 2. Sem categoriaId: fica sem categoria -> 200
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Sem categoria {{$timestamp}}", "concluida": false }
+
+### 3. Sem titulo -> 400
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "concluida": true }
+
+### 4. Sem concluida -> 400
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Teste" }
+
+### 5. Tarefa inexistente -> 404
+PUT {{baseUrl}}/tarefas/9999 HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Teste", "concluida": true }
+
+### 6. Id inválido -> 400
+PUT {{baseUrl}}/tarefas/abc HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Teste", "concluida": true }
+
+### 7. Criar outra tarefa sem categoria -> 201
+# @name outra
+POST {{baseUrl}}/tarefas HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Repetido {{$timestamp}}" }
+
+### 8. Título repetido -> 409
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "{{outra.response.body.$.titulo}}", "concluida": false }
+
+### 9. Concluir -> 200
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Concluída {{$timestamp}}", "concluida": true }
+
+### 10. Tentar reabrir -> 422
+PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
+Content-Type: application/json
+
+{ "titulo": "Reaberta {{$timestamp}}", "concluida": false }

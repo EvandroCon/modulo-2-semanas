@@ -69,6 +69,14 @@ export class TarefaController{
         res.json(await this.tarefaService.atualizar(id, { titulo, concluida, categoriaId }))
     }
 
+    // PUT /tarefas/:id
+    substituir = async (req: ReqSubstituir, res: Response) => {
+        const id = lerId(req.params.id)
+        const { titulo, concluida, categoriaId } = req.body
+
+        res.json(await this.tarefaService.substituir(id, { titulo, concluida, categoriaId }))
+}
+
     // DELETE /tarefas/:id
     remover = async (req: ReqId, res: Response) => {
         const id = lerId(req.params.id)
