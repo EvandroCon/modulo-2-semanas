@@ -494,3 +494,20 @@ PUT {{baseUrl}}/tarefas/{{t5.response.body.$.id}} HTTP/1.1
 Content-Type: application/json
 
 { "titulo": "Reaberta {{$timestamp}}", "concluida": false }
+
+
+
+### Ticket 6: versão v1 retirada responde 404
+GET http://localhost:3000/api/v1/tarefas HTTP/1.1
+
+### Ticket 6: POST em rota da v1 -> 410
+POST http://localhost:3000/api/v1/tarefas HTTP/1.1
+
+### Ticket 6: DELETE em qualquer caminho da v1 -> 410
+DELETE http://localhost:3000/api/v1/qualquer/1 HTTP/1.1
+
+### Ticket 6: v2 continua funcionando -> 200
+GET {{baseUrl}}/tarefas HTTP/1.1
+
+### Ticket 6: rota inexistente fora da v1 -> 404
+GET {{baseUrl}}/rota-inexistente HTTP/1.1
