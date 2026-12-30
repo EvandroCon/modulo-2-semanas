@@ -13,6 +13,6 @@ export type NovaTarefa = Pick<Tarefa, 'titulo'> & { categoriaId?: number}
 
 export type AtualizarTarefa = Partial<Pick<Tarefa, 'titulo' | 'concluida'>> & { categoriaId?: number | null }
 
-export type SubstituirTarefa = Pick<Tarefa, 'titulo' | 'concluida'> & { categoriaId?: number}
+export type SubstituirTarefa = Pick<Tarefa, 'titulo' | 'concluida'> & { categoriaId?: number | null }
 
 export type FiltroTarefas = { titulo?: string, concluida?: boolean}

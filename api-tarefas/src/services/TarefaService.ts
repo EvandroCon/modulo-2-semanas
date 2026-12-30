@@ -46,16 +46,20 @@ export class TarefaService{
     }
 
     async substituir(id: number, dados: SubstituirTarefa): Promise<Tarefa>{
-        const tarefa = await this.buscarPorId(id)
-        const titulo = dados.titulo.trim()
+    const tarefa = await this.buscarPorId(id)
+    const titulo = dados.titulo.trim()
 
-        this.impedirReabertura(tarefa, dados.concluida)
-        await this.garantirTituloUnico(titulo, tarefa.categoria?.id ?? null, id)
+    // substituição completa: sem categoriaId, a tarefa fica sem categoria
+    const categoria = dados.categoriaId ? await this.buscarCategoria(dados.categoriaId) : null
 
-        tarefa.titulo = titulo
-        tarefa.concluida = dados.concluida
-        return this.tarefas.save(tarefa)
-    }
+    this.impedirReabertura(tarefa, dados.concluida)
+    await this.garantirTituloUnico(titulo, categoria?.id ?? null, id)
+
+    tarefa.titulo = titulo
+    tarefa.concluida = dados.concluida
+    tarefa.categoria = categoria
+    return this.tarefas.save(tarefa)
+}
 
     async atualizar(id: number, dados: AtualizarTarefa): Promise<Tarefa>{
     const tarefa = await this.buscarPorId(id)
